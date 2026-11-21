@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0nxw26cj8ir8"
-path="res://.godot/imported/Mock_Player.png-1664d2f8f83637b63c7dded918d2df69.ctex"
+uid="uid://bfsp3iwy42c7s"
+path="res://.godot/imported/platformer-tileset-fungal-peat-32px-seed-90210.png-bc56d99d6502e0f67afd94ce8e7f6876.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/tiles/Mock_Player.png"
-dest_files=["res://.godot/imported/Mock_Player.png-1664d2f8f83637b63c7dded918d2df69.ctex"]
+source_file="res://assets/tiles/platformer-tileset-fungal-peat-32px-seed-90210.png"
+dest_files=["res://.godot/imported/platformer-tileset-fungal-peat-32px-seed-90210.png-bc56d99d6502e0f67afd94ce8e7f6876.ctex"]
 
 [params]
 

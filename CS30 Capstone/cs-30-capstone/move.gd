@@ -12,11 +12,38 @@ var direction = 1
 var isDashing = false
 var dashTimer = 0.0
 var cooldownTimer = 0.0
+var canMove = true
+var intro = false
+var introTimer = 2.0
+var getUpStarted = false
 
-
-
+func _ready() -> void:
+	if get_tree().current_scene.name == "Opening":
+		intro = true
+		canMove = false
 
 func _physics_process(delta: float) -> void:
+
+	if intro:
+		introTimer -= delta
+
+		if introTimer <= 0 and not getUpStarted:
+			animatedSprite.play("GetUp")
+			getUpStarted = true
+			print("PLAYING GETUP")
+
+		if getUpStarted and not animatedSprite.is_playing():
+			print("ANIMATION FINISHED")
+			animatedSprite.flip_h = true
+			intro = false
+			canMove = true
+
+		move_and_slide()
+		return
+
+	if not canMove:
+		move_and_slide()
+		return
 
 	if not isDashing and not is_on_floor():
 		velocity += get_gravity() * delta

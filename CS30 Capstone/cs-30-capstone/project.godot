@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="CS30 Capstone"
-run/main_scene="uid://dcmaqadbllt1q"
+run/main_scene="uid://bme8ao7npejpr"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

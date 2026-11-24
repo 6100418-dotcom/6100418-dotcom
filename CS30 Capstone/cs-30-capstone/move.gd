@@ -1,0 +1,91 @@
+extends CharacterBody2D
+
+@onready var animatedSprite = $AnimatedSprite2D
+
+const speed = 200.0
+const dashSpeed = 800.0
+const dashTime = 0.2
+const dashCooldown = 1.0
+const jumpVel = -300.0
+
+var direction = 1
+var isDashing = false
+var dashTimer = 0.0
+var cooldownTimer = 0.0
+var canMove = true
+var intro = false
+var introTimer = 2.0
+var getUpStarted = false
+
+func _ready() -> void:
+	if get_tree().current_scene.name == "Opening":
+		intro = true
+		canMove = false
+
+func _physics_process(delta: float) -> void:
+
+	if intro:
+		introTimer -= delta
+
+		if introTimer <= 0 and not getUpStarted:
+			animatedSprite.play("GetUp")
+			getUpStarted = true
+			print("PLAYING GETUP")
+
+		if getUpStarted and not animatedSprite.is_playing():
+			print("ANIMATION FINISHED")
+			animatedSprite.flip_h = true
+			intro = false
+			canMove = true
+
+		move_and_slide()
+		return
+
+	if not canMove:
+		move_and_slide()
+		return
+
+	if not isDashing and not is_on_floor():
+		velocity += get_gravity() * delta
+
+	if Input.is_action_just_pressed("jump") and is_on_floor() and not isDashing:
+		animatedSprite.play("Jump")
+		velocity.y = jumpVel
+
+	if Input.is_action_just_pressed("dash") and not isDashing and cooldownTimer <= 0:
+		isDashing = true
+		dashTimer = dashTime
+		velocity.x = dashSpeed * direction
+		velocity.y = 0
+
+	if isDashing:
+		animatedSprite.play("Dash")
+		dashTimer -= delta
+		velocity.x = dashSpeed * direction
+		velocity.y = 0
+
+		if dashTimer <= 0:
+			isDashing = false
+			cooldownTimer = dashCooldown
+
+	else:
+		if Input.is_action_pressed("left"):
+			animatedSprite.flip_h = false
+			animatedSprite.play("Run")
+			velocity.x = -speed
+			direction = -1
+
+		elif Input.is_action_pressed("right"):
+			animatedSprite.flip_h = true
+			animatedSprite.play("Run")
+			velocity.x = speed
+			direction = 1
+
+		else:
+			animatedSprite.play("Idle")
+			velocity.x = move_toward(velocity.x, 0, speed)
+
+	if cooldownTimer > 0:
+		cooldownTimer -= delta
+
+	move_and_slide()

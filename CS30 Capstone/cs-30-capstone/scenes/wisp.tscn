@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://demo18tn8jeq"]
+
+[ext_resource type="Texture2D" uid="uid://yry30oblqc12" path="res://assets/player/Wisp_Float.png" id="1_x1w8r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12dxf"]
+atlas = ExtResource("1_x1w8r")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4bch"]
+atlas = ExtResource("1_x1w8r")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jidmf"]
+atlas = ExtResource("1_x1w8r")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bu66w"]
+atlas = ExtResource("1_x1w8r")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12dxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4bch")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jidmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bu66w")
+}],
+"loop": 1,
+"name": &"Float",
+"speed": 5.0
+}]
+
+[node name="Wisp" type="CharacterBody2D" unique_id=1995334505]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1511023587]
+texture_filter = 1
+position = Vector2(132, 101)
+sprite_frames = SubResource("SpriteFrames_wvhbo")
+animation = &"Float"
+autoplay = "Float"
+frame_progress = 0.75523233

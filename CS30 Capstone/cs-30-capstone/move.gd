@@ -14,15 +14,17 @@ var dashTimer = 0.0
 var cooldownTimer = 0.0
 var canMove = true
 var intro = false
-var introTimer = 2.0
+var introTimer = 4.0
 var getUpStarted = false
 
 func _ready() -> void:
-	if get_tree().current_scene.name == "Opening":
+	if get_tree().current_scene.name == "WhisperingWoods":
 		intro = true
 		canMove = false
 
 func _physics_process(delta: float) -> void:
+
+	# INTRODUCTION
 
 	if intro:
 		introTimer -= delta
@@ -44,7 +46,9 @@ func _physics_process(delta: float) -> void:
 	if not canMove:
 		move_and_slide()
 		return
-
+		
+	# MOVEMENT
+	
 	if not isDashing and not is_on_floor():
 		velocity += get_gravity() * delta
 

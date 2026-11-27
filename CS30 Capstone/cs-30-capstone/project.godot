@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="CS30 Capstone"
-run/main_scene="uid://bme8ao7npejpr"
+run/main_scene="uid://dcmaqadbllt1q"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -52,3 +54,4 @@ dash={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.050042026, 0.05171401, 0.076260634, 1)

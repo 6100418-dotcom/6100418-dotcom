@@ -155,7 +155,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xklg7"]
 size = Vector2(16, 32)
 
-[node name="Player" type="CharacterBody2D" unique_id=98549660]
+[node name="Player" type="CharacterBody2D" unique_id=98549660 groups=["Player"]]
 script = ExtResource("6_tuyoq")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2046980806]
@@ -167,8 +167,8 @@ animation = &"GetUp"
 shape = SubResource("RectangleShape2D_xklg7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870346863]
-offset = Vector2(20, -100)
-zoom = Vector2(1.5, 1.5)
+offset = Vector2(20, -50)
+zoom = Vector2(2.3, 2.3)
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true

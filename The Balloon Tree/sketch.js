@@ -2,21 +2,22 @@
 // Mason Wick
 // 11/25/26
 
-
+//global
 let scale = 35;
-
 let leafDepth = 5;
+let num = 0;
 
 
-function setup() {
+async function setup() {
   createCanvas(windowWidth, windowHeight);
   background(255);
-  
+  num = random(1000);
 }
 
 function draw() {
   background(255);
   drawTree(width/2, height*0.9, 90, 6);
+  randomSeed(num);
 }
 
 function drawLine( x1,  y1,  x2,  y2,  depth) {
@@ -55,11 +56,12 @@ function keyPressed() {
 
 function drawLeaf(x,y,depth){
   //generates a random color and size based on depth and draws a leaf/balloon there
+  
   let r = random(255);
   let g = random(255);
   let b = random(255);
 
-  let d = random(40, 100)/(depth*0.8);
+  let d = random(60, 100)-depth*10;
 
   fill(r,g,b);
   strokeWeight(0);

@@ -11,6 +11,8 @@ func _physics_process(delta: float) -> void:
 		if introTimer <= 0 and not hasMoved:
 			hasMoved = true
 			var tween = create_tween()
-			tween.tween_property(self, "position", Vector2(750, 0), 3.0)
+			tween.tween_property(self, "position", Vector2(750, 100), 3.0)
+		
+		# if player x > 800 move to 1000
 
 	move_and_slide()

@@ -8,6 +8,7 @@ const dashTime = 0.2
 const dashCooldown = 1.0
 const jumpVel = -300.0
 
+var jumpsLeft = 0
 var direction = 1
 var isDashing = false
 var dashTimer = 0.0
@@ -49,12 +50,17 @@ func _physics_process(delta: float) -> void:
 		
 	# MOVEMENT
 	
+	if is_on_floor():
+		jumpsLeft = 1
+	
 	if not isDashing and not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and is_on_floor() and not isDashing:
+	if Input.is_action_just_pressed("jump") and jumpsLeft >= 0 and not isDashing:
 		animatedSprite.play("Jump")
 		velocity.y = jumpVel
+		jumpsLeft -= 1
+		print(jumpsLeft)
 
 	if Input.is_action_just_pressed("dash") and not isDashing and cooldownTimer <= 0:
 		isDashing = true

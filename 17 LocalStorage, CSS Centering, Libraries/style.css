@@ -1,0 +1,16 @@
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+canvas {
+  display: block;
+}
+
+body{
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  transform: translate(50%, 50%);
+  background-color: black;
+}

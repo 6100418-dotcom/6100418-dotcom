@@ -88,6 +88,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			animatedSprite.play("Idle")
 			velocity.x = move_toward(velocity.x, 0, speed)
+			
+		# If a wall on either side. stick to and a slowy slide down till off.
 
 	if cooldownTimer > 0:
 		cooldownTimer -= delta

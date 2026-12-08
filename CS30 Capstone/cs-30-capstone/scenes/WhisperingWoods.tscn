@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://rr1e0vw0liyp" path="res://assets/tiles/ExtraTiles1.png" id="9_3aoq3"]
 [ext_resource type="PackedScene" uid="uid://demo18tn8jeq" path="res://scenes/wisp.tscn" id="10_30kab"]
 [ext_resource type="Texture2D" uid="uid://chs7ll7smu1t0" path="res://assets/tiles/Grass Sprites.png" id="10_ie8y6"]
-[ext_resource type="Script" uid="uid://c8h05mm7iceyd" path="res://scenes/wisp.gd" id="11_c1spt"]
+[ext_resource type="Script" uid="uid://c8h05mm7iceyd" path="res://scripts/wisp.gd" id="11_c1spt"]
 [ext_resource type="Texture2D" uid="uid://ctcvcuef33ynv" path="res://assets/tiles/FG2.png" id="11_x6geu"]
 [ext_resource type="Texture2D" uid="uid://boxxbftosyhy6" path="res://assets/tiles/FG3.png" id="12_4wxxp"]
 [ext_resource type="Texture2D" uid="uid://cma0rys2fq27b" path="res://assets/tiles/hazards/Arrow Trap/PNGs/Arrow Trap - Level 1.png" id="12_68c04"]
@@ -47,7 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://ik0xx2gh4opy" path="res://assets/tiles/CastleTiles.png" id="41_kg4x0"]
 [ext_resource type="Texture2D" uid="uid://cjgo7pgusx0xm" path="res://assets/tiles/hazards/Fire Breather Trap/PNGs/Fire Breather Trap - Level 2.png" id="41_usebo"]
 [ext_resource type="Texture2D" uid="uid://crd0r61yfsajw" path="res://assets/tiles/hazards/Fire Breather Trap/PNGs/Fire Thrower Trap - Level 3.png" id="42_xi5o2"]
-[ext_resource type="Script" uid="uid://dj33hgxe3tgpg" path="res://scenes/hazards.gd" id="48_ie8y6"]
+[ext_resource type="Script" uid="uid://dj33hgxe3tgpg" path="res://scripts/hazards.gd" id="48_ie8y6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r5832"]
 texture = ExtResource("6_jxr5c")

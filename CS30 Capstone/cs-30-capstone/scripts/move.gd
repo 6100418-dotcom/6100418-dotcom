@@ -1,3 +1,4 @@
+
 extends CharacterBody2D
 
 @onready var animatedSprite = $AnimatedSprite2D
@@ -11,11 +12,13 @@ const dashCooldown = 1.0
 const jumpVel = -300.0
 
 @onready var walkMat = walkParticals.process_material as ParticleProcessMaterial
+
 var jumpsLeft = 0
 var direction = 1
 var isDashing = false
 var dashTimer = 0.0
 var cooldownTimer = 0.0
+var wallHopTimer = 0.0
 var canMove = true
 var intro = false
 var introTimer = 4.0
@@ -50,22 +53,55 @@ func _physics_process(delta: float) -> void:
 	if not canMove:
 		move_and_slide()
 		return
-		
+
 	# MOVEMENT
-	
+
+	if wallHopTimer > 0:
+		wallHopTimer -= delta
+
 	if is_on_floor():
 		jumpsLeft = 1
-	
+
 	if not isDashing and not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("jump") and jumpsLeft >= 0 and not isDashing:
-		animatedSprite.play("Jump")
-		jumpParticals.restart()
-		jumpParticals.emitting = true
-		velocity.y = jumpVel
-		jumpsLeft -= 1
+	# JUMPING
+
+	if Input.is_action_just_pressed("jump") and not isDashing:
+		if is_on_floor():
+			# Normal floor jump
+			animatedSprite.play("Jump")
+			jumpParticals.restart()
+			jumpParticals.emitting = true
+			velocity.y = jumpVel
+			jumpsLeft -= 1
+
+		elif is_on_wall():
+			# Wall hop
+			animatedSprite.play("Jump")
+			jumpParticals.restart()
+			jumpParticals.emitting = true
+			velocity.y = jumpVel
+
+			var wallNormal = get_wall_normal()
+			velocity.x = wallNormal.x * 400.0
+			direction = int(wallNormal.x)
+			animatedSprite.flip_h = direction == 1
+
+			jumpsLeft -= 1
+			wallHopTimer = 0.2
+
+		elif jumpsLeft >= 0:
+			# Double jump
+			animatedSprite.play("Jump")
+			jumpParticals.restart()
+			jumpParticals.emitting = true
+			velocity.y = jumpVel
+			jumpsLeft -= 1
+
 		print(jumpsLeft)
+
+	# DASHING
 
 	if Input.is_action_just_pressed("dash") and not isDashing and cooldownTimer <= 0:
 		isDashing = true
@@ -84,7 +120,17 @@ func _physics_process(delta: float) -> void:
 			cooldownTimer = dashCooldown
 
 	else:
-		if Input.is_action_pressed("left"):
+		if wallHopTimer > 0:
+			pass
+
+		elif is_on_wall() and not is_on_floor() and velocity.y > 0:
+			# WALL SLIDE
+			var wallNormal = get_wall_normal()
+			animatedSprite.flip_h = wallNormal.x > 0
+			animatedSprite.offset.x = wallNormal.x * 8
+			animatedSprite.play("Wall")
+
+		elif Input.is_action_pressed("left"):
 			animatedSprite.flip_h = false
 			if is_on_floor():
 				walkMat.emission_shape_offset.x = 9
@@ -98,6 +144,7 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				walkMat.emission_shape_offset.x = 0
 				walkParticals.emitting = true
+			walkParticals.emitting = true
 			animatedSprite.play("Run")
 			velocity.x = speed
 			direction = 1
@@ -107,8 +154,8 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				walkParticals.emitting = false
 			velocity.x = move_toward(velocity.x, 0, speed)
-			
-		# If a wall on either side. stick to and a slowy slide down till off.
+
+	# COOLDOWN
 
 	if cooldownTimer > 0:
 		cooldownTimer -= delta

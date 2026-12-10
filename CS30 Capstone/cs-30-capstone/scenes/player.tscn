@@ -224,6 +224,7 @@ process_material = SubResource("ParticleProcessMaterial_1b35h")
 shape = SubResource("RectangleShape2D_xklg7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870346863]
+texture_filter = 1
 offset = Vector2(20, -50)
 zoom = Vector2(2.3, 2.3)
 position_smoothing_enabled = true

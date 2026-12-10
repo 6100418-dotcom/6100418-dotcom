@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @onready var animatedSprite = $AnimatedSprite2D
+@onready var walkParticals = $AnimatedSprite2D/walkParticals
+@onready var jumpParticals = $AnimatedSprite2D/jumpParticals
 
 const speed = 200.0
 const dashSpeed = 800.0
@@ -8,6 +10,7 @@ const dashTime = 0.2
 const dashCooldown = 1.0
 const jumpVel = -300.0
 
+@onready var walkMat = walkParticals.process_material as ParticleProcessMaterial
 var jumpsLeft = 0
 var direction = 1
 var isDashing = false
@@ -58,6 +61,8 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("jump") and jumpsLeft >= 0 and not isDashing:
 		animatedSprite.play("Jump")
+		jumpParticals.restart()
+		jumpParticals.emitting = true
 		velocity.y = jumpVel
 		jumpsLeft -= 1
 		print(jumpsLeft)
@@ -81,18 +86,26 @@ func _physics_process(delta: float) -> void:
 	else:
 		if Input.is_action_pressed("left"):
 			animatedSprite.flip_h = false
+			if is_on_floor():
+				walkMat.emission_shape_offset.x = 9
+				walkParticals.emitting = true
 			animatedSprite.play("Run")
 			velocity.x = -speed
 			direction = -1
 
 		elif Input.is_action_pressed("right"):
 			animatedSprite.flip_h = true
+			if is_on_floor():
+				walkMat.emission_shape_offset.x = 0
+				walkParticals.emitting = true
 			animatedSprite.play("Run")
 			velocity.x = speed
 			direction = 1
 
 		else:
 			animatedSprite.play("Idle")
+			if is_on_floor():
+				walkParticals.emitting = false
 			velocity.x = move_toward(velocity.x, 0, speed)
 			
 		# If a wall on either side. stick to and a slowy slide down till off.

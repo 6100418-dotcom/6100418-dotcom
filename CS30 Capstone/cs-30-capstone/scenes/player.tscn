@@ -152,9 +152,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xklg7"]
-size = Vector2(16, 32)
-
 [sub_resource type="CurveTexture" id="CurveTexture_iwmd4"]
 
 [sub_resource type="Gradient" id="Gradient_fjrip"]
@@ -172,23 +169,26 @@ curve = SubResource("Curve_fjrip")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1b35h"]
 particle_flag_disable_z = true
-direction = Vector3(-10, 0, 0)
-spread = 14.318
-initial_velocity_max = 10.0
-angular_velocity_min = -720.0
-angular_velocity_max = 719.99994
-gravity = Vector3(0, -100, 0)
+direction = Vector3(0, 0, 0)
+spread = 180.0
+initial_velocity_max = 43.0
+angular_velocity_min = -1.6093254e-05
+angular_velocity_max = -1.6093254e-05
+gravity = Vector3(0, 0, 0)
 linear_accel_min = -2.2351742e-06
 linear_accel_max = 55.439995
 use_scale_3d = true
-scale_3d_min = Vector3(4, 4, 4)
-scale_3d_max = Vector3(4, 4, 4)
+scale_3d_min = Vector3(4, 3, 3)
+scale_3d_max = Vector3(4, 3, 3)
 scale_min = 4.0
 scale_max = 4.0
 scale_curve = SubResource("CurveTexture_fjrip")
-color = Color(0.23921569, 1, 1, 1)
+color = Color(0.43485066, 0.99114794, 1.0909963, 1)
 color_ramp = SubResource("GradientTexture1D_gb7tn")
 alpha_curve = SubResource("CurveTexture_iwmd4")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xklg7"]
+size = Vector2(16, 32)
 
 [node name="Player" type="CharacterBody2D" unique_id=98549660 groups=["Player"]]
 script = ExtResource("6_tuyoq")
@@ -197,6 +197,28 @@ script = ExtResource("6_tuyoq")
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_dg3m6")
 animation = &"GetUp"
+
+[node name="walkParticals" type="GPUParticles2D" parent="AnimatedSprite2D" unique_id=1261701468]
+texture_filter = 1
+position = Vector2(-5, 15)
+emitting = false
+amount = 10
+lifetime = 0.5
+visibility_rect = Rect2(-25, -25, 50, 50)
+process_material = SubResource("ParticleProcessMaterial_1b35h")
+
+[node name="jumpParticals" type="GPUParticles2D" parent="AnimatedSprite2D" unique_id=1564280764]
+texture_filter = 1
+position = Vector2(0, 12)
+emitting = false
+amount = 12
+lifetime = 0.2
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+collision_base_size = 0.0
+visibility_rect = Rect2(-25, -25, 50, 50)
+process_material = SubResource("ParticleProcessMaterial_1b35h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2087237571]
 shape = SubResource("RectangleShape2D_xklg7")
@@ -207,11 +229,3 @@ zoom = Vector2(2.3, 2.3)
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
-
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=1261701468]
-texture_filter = 1
-position = Vector2(-49, 156)
-amount = 10
-lifetime = 0.5
-visibility_rect = Rect2(-25, -25, 50, 50)
-process_material = SubResource("ParticleProcessMaterial_1b35h")

@@ -28,6 +28,15 @@ func _ready() -> void:
 	if get_tree().current_scene.name == "WhisperingWoods":
 		intro = true
 		canMove = false
+		
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("fullscreen"):
+		print("Toggle Fullscreen")
+		var currentMode = DisplayServer.window_get_mode()
+		if currentMode == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		else:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 
 func _physics_process(delta: float) -> void:
 
@@ -62,7 +71,7 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		jumpsLeft = 1
 
-	if not isDashing and not is_on_floor():
+	if not isDashing and not is_on_floor() and not is_on_wall():
 		velocity += get_gravity() * delta
 
 	# JUMPING

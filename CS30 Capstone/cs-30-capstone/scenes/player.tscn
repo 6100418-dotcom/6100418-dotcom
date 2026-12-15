@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c2mysnsn0sr35" path="res://assets/player/Aven_Run.png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://c2hnowugypbqp" path="res://assets/player/Aven_Wall.png" id="5_ur7pv"]
 [ext_resource type="Script" uid="uid://b06h4xmovt0h4" path="res://scripts/move.gd" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://bchr7t8hsrxgs" path="res://scenes/levelName.tscn" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("3_smehm")
@@ -230,3 +231,11 @@ zoom = Vector2(2.3, 2.3)
 position_smoothing_enabled = true
 drag_horizontal_enabled = true
 drag_vertical_enabled = true
+
+[node name="levelName" parent="." unique_id=2112037155 instance=ExtResource("8_smehm")]
+offset_left = -119.0
+offset_top = -127.0
+offset_right = 159.0
+offset_bottom = -87.0
+horizontal_alignment = 1
+vertical_alignment = 1
